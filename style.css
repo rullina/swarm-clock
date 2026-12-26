@@ -51,13 +51,13 @@ main{
   flex:1;
   width:min(100%,150vh);
   margin:auto;
-  padding:4vh 0 7vh;
+  padding:2vh 0 3vh;
   display:flex;
   align-items:center;
   justify-content:space-between;
   container-type:inline-size;
 }
-.dial{width:53%;height:47cqw;overflow:visible}
+.dial{width:53%;height:min(47cqw,64vh);overflow:visible}
 #numbers{fill:#f7f7f4;font:33px Anton,Impact,sans-serif;paint-order:stroke;stroke:#202020;stroke-width:5}
 #scale{fill:#ccc;font:bold 19px var(--mono)}
 #reading{font:27px Anton,Impact,sans-serif}
@@ -112,6 +112,29 @@ figcaption svg{display:block;width:94%;margin:0 auto;stroke:none}
 .ends em::before{content:"";width:4px;height:4px;background:#777;border-radius:50%}
 .remaining{border-top:1px solid #ffffff26;margin-top:3cqw;padding-top:2.4cqw}
 #left{font:700 clamp(1.6rem,3.35cqw,3rem)/1 var(--mono);letter-spacing:-.035em}
+footer{
+  display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);
+  border-top:1px solid #ffffff22;padding:clamp(16px,3.2vh,40px) 0;
+}
+footer button{display:flex;align-items:center;gap:.65em;white-space:nowrap}
+footer svg{width:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.math{color:var(--lime);letter-spacing:.08em;text-transform:uppercase;padding:10px 0}
+.math:hover{background:none}
+.math svg{width:1.1em}
+#fact{margin:0;flex:1;color:#d0d0d0;font-size:clamp(1rem,1.25vw,1.22rem);line-height:1.45}
+#fact b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+#roll{border:1px solid #484848;color:#eee;padding:10px 16px}
+#roll svg{color:var(--lime)}
+#roll:active{transform:scale(.97)}
+#details{width:min(92%,470px);padding:28px 30px;background:#1b1b1b;color:#dadada;border:1px solid #444;border-radius:18px;line-height:1.55}
+#details::backdrop{background:#0009}
+#details h2,#details a{color:var(--lime)}
+#details button{float:right;font:1.6rem/1 Arial;padding:4px 10px;margin:-8px -10px 0 0}
+#details p:last-child{margin-bottom:0}
+@media(max-width:850px){
+  footer{flex-wrap:wrap;gap:12px;justify-content:space-between}
+  #fact{flex-basis:100%;order:3}
+}
 @media(max-width:980px){
   body{width:94%}
   h2{font-size:.875rem}

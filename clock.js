@@ -18,6 +18,27 @@ const sweep = (end - start) / 120000;
 const finishAngle = zone => zone === "TVD" ? 150 : 90;
 const angleFor = (zone, target) => finishAngle(zone) - sweep * target / initial;
 
+const codeTokens = 6104;
+const fmt = value => value.toLocaleString("en-US");
+function facts(ms) {
+  const seconds = Math.max(0, Math.floor((end - Math.max(ms, start)) / 1000));
+  const tokens = 50 * seconds;
+  const copies = Math.floor(tokens / codeTokens);
+  const builds = Math.floor(seconds / 600);
+  return [
+    "5 hours at 50 tokens/s = *900,000 tokens*. That’s *" + Math.floor(900000 / codeTokens) + " copies* of this site’s code.",
+    "With 1 million tokens, chat could spam *200,000 lines* of “LET HIM COOK!” Mods, slow mode.",
+    "At 10 minutes per build, you’ve got *" + builds + (builds === 1 ? " build" : " builds") + " left*. Surely the next one works.",
+    "Run 8 agents for 5 hours and get *40 agent-hours*. All eight changed the same button.",
+    "At 50 tokens/s, chat could still type *" + fmt(Math.floor(tokens / 4)) + "* lines of “xqcL” before time’s up.",
+    "At this pace, the target drops *1 percentage point* every *3 min 48 sec*. No pressure, chat.",
+    "Give 1,000 NPCs 1,000 tokens each. That’s *1 million tokens* and still no useful directions.",
+    "At 50 tokens/s, there’s time for *" + copies + (copies === 1 ? " more copy" : " more copies") + "* of this clock. We only need one.",
+    "In 5 hours you could ship *60* five-minute “quick fixes”. The last one fixes the first one.",
+    "At 50 tokens/s for 5 hours, chat can ask “CHAT, IS THIS REAL?” *150,000 times*."
+  ];
+}
+
 if (typeof document !== "undefined") {
   const $ = selector => document.querySelector(selector);
   const buttons = document.querySelectorAll("[data-zone]");
@@ -76,8 +97,27 @@ if (typeof document !== "undefined") {
   }
   let zone = "MSK";
   let timeout;
+  let factIndex = 0;
+  let lastFact;
+  function showFact(ms) {
+    const fact = facts(ms)[factIndex];
+    if (lastFact === fact) return;
+    lastFact = fact;
+    $("#fact").replaceChildren(...fact.split("*").map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part);
+      const emphasis = document.createElement("b");
+      emphasis.textContent = part;
+      return emphasis;
+    }));
+  }
+  $("#code-count").textContent = fmt(codeTokens);
+  $("#roll").addEventListener("click", () => {
+    factIndex = (factIndex + 1) % facts(Date.now()).length;
+    showFact(Date.now());
+  });
   function tick() {
     const ms = Date.now();
+    showFact(ms);
     const {clock, fraction, target, percent} = state(ms);
     hand(target, percent);
     $("#left").textContent = clock;
