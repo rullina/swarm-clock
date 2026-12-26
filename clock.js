@@ -14,6 +14,10 @@ function state(ms) {
   return {clock, fraction, target, percent};
 }
 
+const sweep = (end - start) / 120000;
+const finishAngle = zone => zone === "TVD" ? 150 : 90;
+const angleFor = (zone, target) => finishAngle(zone) - sweep * target / initial;
+
 if (typeof document !== "undefined") {
   const $ = selector => document.querySelector(selector);
   const buttons = document.querySelectorAll("[data-zone]");
@@ -27,38 +31,55 @@ if (typeof document !== "undefined") {
     el.textContent = text;
     $(parent).appendChild(el);
   }
-  for (let n = 0; n < 60; n++) {
-    const major = n % 5 === 0;
-    draw("#ticks", "path", {
-      d: major ? "M0 -227v15" : "M0 -227v7",
-      transform: "rotate(" + n * 6 + ")",
-      stroke: major ? "#efefed" : "#939393",
-      "stroke-width": major ? 4 : 1.8, "stroke-linecap": "round"
-    });
-    if (major) {
-      const [x, y] = point(n * 6, 182);
-      draw("#numbers", "text", {x, y: y + 13}, n / 5 || 12);
+  const arc = (from, to) => "M" + point(from, 246).join(" ") + "A246 246 0 0 1 " + point(to, 246).join(" ");
+  function dial(zone) {
+    const a = angleFor(zone, initial);
+    const b = finishAngle(zone);
+    $(".dial").setAttribute("viewBox", zone === "TVD" ? "-180 -314 490 605" : "-310 -317 620 360");
+    $("#face").setAttribute("d", arc(a, b) + "L0 0Z");
+    $("#rail").setAttribute("d", arc(a, b));
+    for (const group of ["#ticks", "#numbers", "#scale"]) $(group).replaceChildren();
+    for (let n = 0; n <= 33; n++) {
+      const angle = a + 5 * n;
+      const fullHour = angle % 30 === 0;
+      draw("#ticks", "path", {
+        d: fullHour ? "M0 -229v15" : "M0 -229v7",
+        transform: "rotate(" + angle + ")",
+        stroke: fullHour ? "#efefed" : "#939393",
+        "stroke-width": fullHour ? 4 : 1.8, "stroke-linecap": "round"
+      });
+      if (fullHour) {
+        const [x, y] = point(angle, 187);
+        draw("#numbers", "text", {x, y: y + 12}, pad((24 + angle / 30) % 24));
+      }
+    }
+    for (let value = 0; value <= initial; value++) {
+      const angle = angleFor(zone, value);
+      const major = value % 15 === 0 || value === initial;
+      draw("#ticks", "path", {
+        d: major ? "M0 -257v-9" : "M0 -257v-4",
+        transform: "rotate(" + angle + ")",
+        stroke: major ? "#ddd" : "#646464", "stroke-width": major ? 2 : 1.4
+      });
+      if (major) {
+        const [x, y] = point(angle, 289);
+        draw("#scale", "text", {x, y: y + 6}, value + "%");
+      }
     }
   }
-  const hourAngle = (ms, zone) => (ms / 120000 + (zone === "TVD" ? 150 : 90)) % 360;
-  function hands(ms, fraction) {
-    const seconds = Math.floor(ms / 1000);
-    $("#hour").setAttribute("transform", "rotate(" + hourAngle(ms, zone) + ")");
-    $("#minute").setAttribute("transform", "rotate(" + (seconds % 3600) / 10 + ")");
-    $("#second").setAttribute("transform", "rotate(" + seconds % 60 * 6 + ")");
-    const endAngle = hourAngle(end, zone);
-    const [x, y] = point(endAngle - fraction * (end - start) / 120000, 246);
-    $("#arc").setAttribute("d", fraction ? "M" + x + " " + y + "A246 246 0 0 1 " + point(endAngle, 246).join(" ") : "");
-    $("#cursor").setAttribute("cx", x);
-    $("#cursor").setAttribute("cy", y);
-    $("#cursor").style.display = fraction ? "" : "none";
+  function hand(target, percent) {
+    const angle = angleFor(zone, target);
+    $("#hour").setAttribute("transform", "rotate(" + angle + ")");
+    $("#arc").setAttribute("d", target ? arc(angle, finishAngle(zone)) : "");
+    $("#badge").setAttribute("transform", "translate(" + point(angle, 110).join(" ") + ")");
+    $("#reading").textContent = percent + "%";
   }
   let zone = "MSK";
   let timeout;
   function tick() {
     const ms = Date.now();
     const {clock, fraction, target, percent} = state(ms);
-    hands(ms, fraction);
+    hand(target, percent);
     $("#left").textContent = clock;
     $("#now").textContent = local(ms, zone);
     $("#percent").textContent = percent;
@@ -72,6 +93,7 @@ if (typeof document !== "undefined") {
   }
   function display(next) {
     zone = next === "TVD" ? "TVD" : "MSK";
+    dial(zone);
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.zone === zone)));
     $("#start").textContent = local(start, zone).slice(0, 5);
     $("#end").textContent = local(end, zone).slice(0, 5);

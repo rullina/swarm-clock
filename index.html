@@ -8,8 +8,8 @@
   <title>Swarm Clock</title>
   <link rel="icon" href="bolt.svg">
   <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="clock.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="clock.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -26,19 +26,31 @@
     </div>
   </header>
   <main>
-    <svg class="dial" viewBox="-260 -260 520 520" role="img" aria-label="Current time. The lime arc shows the time left until the deadline.">
-      <title>Current time and remaining session</title>
-      <circle r="246" fill="#161616" stroke="#323232" stroke-width="7"/>
+    <svg class="dial" viewBox="-310 -317 620 360" role="img" aria-label="Hour hand and target percentage">
+      <title>Follow the hour hand to see the target balance</title>
+      <defs>
+        <radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="249">
+          <stop stop-color="#151515"/>
+          <stop offset="1" stop-color="#222"/>
+        </radialGradient>
+      </defs>
+      <path id="face" fill="url(#shade)" stroke="#3a3a3a" stroke-width="2"/>
+      <path id="rail" fill="none" stroke="#444" stroke-width="7" stroke-linecap="round"/>
       <path id="arc" fill="none" stroke="var(--lime)" stroke-width="7" stroke-linecap="round"/>
-      <circle id="cursor" r="8.5" fill="var(--lime)" stroke="#101010" stroke-width="3"/>
       <g id="ticks"></g>
+
+      <g id="scale" text-anchor="middle"></g>
+      <g id="hour">
+        <path d="M-6 0 L-2 -162 L2 -162 L6 0Z" fill="var(--lime)"/>
+        <path d="M0 -164V-245" stroke="var(--lime)" stroke-width="2" stroke-dasharray="3 4"/>
+        <circle cy="-246" r="9" fill="var(--lime)" stroke="#101010" stroke-width="3"/>
+      </g>
       <g id="numbers" text-anchor="middle"></g>
-      <g stroke-linecap="round" class="hands">
-        <path id="hour" d="M0 0V-105" stroke="#fafaf7" stroke-width="15"/>
-        <path id="minute" d="M0 0V-157" stroke="#fafaf7" stroke-width="9"/>
-        <path id="second" d="M0 40V-211" stroke="var(--lime)" stroke-width="3"/>
-        <circle r="12" fill="var(--lime)"/>
-        <circle r="5" fill="#141414"/>
+      <circle r="14" fill="#151515" stroke="#454545" stroke-width="2"/>
+      <circle r="7" fill="var(--lime)"/>
+      <g id="badge">
+        <rect x="-47" y="-22" width="94" height="44" rx="10" fill="var(--lime)" stroke="#121212" stroke-width="3"/>
+        <text id="reading" y="10" text-anchor="middle" fill="#101010"></text>
       </g>
     </svg>
     <section class="pace" aria-labelledby="target-label">

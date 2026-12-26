@@ -57,10 +57,12 @@ main{
   justify-content:space-between;
   container-type:inline-size;
 }
-.dial{width:46%;overflow:visible}
-#numbers{fill:#f7f7f4;font:38px Anton,Impact,sans-serif}
-.hands{filter:drop-shadow(0 2px 3px #0009)}
-.pace{width:46%;padding-right:1%}
+.dial{width:53%;height:47cqw;overflow:visible}
+#numbers{fill:#f7f7f4;font:33px Anton,Impact,sans-serif;paint-order:stroke;stroke:#202020;stroke-width:5}
+#scale{fill:#ccc;font:bold 19px var(--mono)}
+#reading{font:27px Anton,Impact,sans-serif}
+#badge{filter:drop-shadow(0 2px 3px #0006)}
+.pace{width:43%}
 .stage{display:flex;justify-content:space-between;align-items:center}
 h2{
   gap:.7em;
@@ -71,8 +73,8 @@ h2{
 h2 svg{color:var(--lime);width:1.3em}
 strong{
   display:flex;align-items:baseline;
-  font:400 11.3cqw/1 Anton,Impact,sans-serif;
-  letter-spacing:-.025em;
+  font:400 10.1cqw/1 Anton,Impact,sans-serif;
+  letter-spacing:.005em;
   margin:1.6cqw 0 0 -.28cqw;
 }
 strong span+span{color:var(--lime);font-size:.72em;margin-left:.06em}
@@ -88,7 +90,7 @@ figure img{display:block;width:100%;transform:rotate(7deg)}
 .shout{width:16%;left:-6%;bottom:27%;transform:rotate(-13deg)}
 figcaption{
   bottom:-9%;left:-7%;width:114%;text-align:center;
-  font:2.17cqw/1 Marker,Impact,sans-serif;letter-spacing:-.035em;
+  font:2.08cqw/1 Marker,Impact,sans-serif;letter-spacing:-.035em;
   transform:rotate(-6deg);
   white-space:nowrap;
   text-shadow:0 3px 2px black,0 -2px 4px black;
@@ -118,10 +120,10 @@ figcaption svg{display:block;width:94%;margin:0 auto;stroke:none}
 @media(max-width:700px){
   main{flex-direction:column;justify-content:center;gap:8cqw}
   .dial,.pace{width:85%}
+  .dial{height:70cqw}
   strong{font-size:21cqw}
   figcaption{font-size:4cqw}
   .now{display:none}
   h1{font-size:5vw}
   button{padding:8px 10px;font-size:.875rem}
 }
-
