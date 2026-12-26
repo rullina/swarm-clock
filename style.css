@@ -1,0 +1,127 @@
+@font-face{font-family:Anton;src:url(anton.woff2);font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow.woff2);font-display:swap}
+@font-face{font-family:Marker;src:url(permanent-marker.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --lime:#c1fc21;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  background:#101010;
+  font-family:Arial,sans-serif;
+  color:#f7f7f4;
+}
+body{
+  margin:0 auto;
+  width:min(88%,1240px);
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  opacity:.055;
+  background:url("noise.svg");
+  pointer-events:none;
+}
+h1,h2,figure{margin:0;font-weight:400}
+header,.settings,.now,.zones,h1,h2,.remaining,.ends,.ends span{display:flex;align-items:center}
+header,.remaining,.ends{justify-content:space-between}
+header{padding:clamp(21px,4vh,48px) 0;border-bottom:1px solid #ffffff22}
+h1{font:clamp(1.6rem,2.4vw,2.2rem)/1 Barlow,Arial,sans-serif;letter-spacing:-.045em}
+h1 img{height:1.1em;margin-right:.25em}
+h1 span{color:var(--lime)}
+.settings{gap:clamp(20px,2.4vw,42px)}
+.now{font:700 1.125rem var(--mono);gap:10px}
+.now svg,h2 svg{width:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.now svg{color:#b4b4b4}
+.zones{background:#242424;border:1px solid #393939;border-radius:50px;padding:4px}
+button{
+  cursor:pointer;border:none;background:none;border-radius:50px;
+  color:#c8c8c8;font:700 .94rem var(--mono);padding:9px 18px;
+}
+button:hover{color:white;background:#333}
+button[aria-pressed=true]{background:var(--lime);color:#101010}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+
+main{
+  flex:1;
+  width:min(100%,150vh);
+  margin:auto;
+  padding:4vh 0 7vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  container-type:inline-size;
+}
+.dial{width:46%;overflow:visible}
+#numbers{fill:#f7f7f4;font:38px Anton,Impact,sans-serif}
+.hands{filter:drop-shadow(0 2px 3px #0009)}
+.pace{width:46%;padding-right:1%}
+.stage{display:flex;justify-content:space-between;align-items:center}
+h2{
+  gap:.7em;
+  font:700 clamp(.94rem,1.5cqw,1.25rem)/1.3 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+h2 svg{color:var(--lime);width:1.3em}
+strong{
+  display:flex;align-items:baseline;
+  font:400 11.3cqw/1 Anton,Impact,sans-serif;
+  letter-spacing:-.025em;
+  margin:1.6cqw 0 0 -.28cqw;
+}
+strong span+span{color:var(--lime);font-size:.72em;margin-left:.06em}
+figure{
+  width:32%;margin:0 2% 0 0;
+  position:relative;
+  isolation:isolate;
+  color:var(--lime);
+}
+figure img{display:block;width:100%;transform:rotate(7deg)}
+.crown,.shout,figcaption{position:absolute}
+.crown{width:35%;top:-15%;right:7%;transform:rotate(18deg)}
+.shout{width:16%;left:-6%;bottom:27%;transform:rotate(-13deg)}
+figcaption{
+  bottom:-9%;left:-7%;width:114%;text-align:center;
+  font:2.17cqw/1 Marker,Impact,sans-serif;letter-spacing:-.035em;
+  transform:rotate(-6deg);
+  white-space:nowrap;
+  text-shadow:0 3px 2px black,0 -2px 4px black;
+  paint-order:stroke fill;-webkit-text-stroke:.12em #101010;
+}
+figcaption svg{display:block;width:94%;margin:0 auto;stroke:none}
+
+.track{
+  --step:2%;
+  margin-top:4.5cqw;
+  background:#353535;
+  height:clamp(24px,2.9cqw,40px);
+  mask:repeating-linear-gradient(90deg,black 0 calc(var(--step) - 3px),transparent 0 var(--step));
+}
+#fill{height:100%;background:var(--lime);transform-origin:left;transform:scaleX(.87)}
+.ends{margin-top:1.25cqw;font:700 clamp(1rem,1.65cqw,1.35rem) var(--mono)}
+.ends span{gap:.6em}
+.ends em{color:#adadad;font:400 .9em var(--mono);display:flex;align-items:center;gap:.6em}
+.ends em::before{content:"";width:4px;height:4px;background:#777;border-radius:50%}
+.remaining{border-top:1px solid #ffffff26;margin-top:3cqw;padding-top:2.4cqw}
+#left{font:700 clamp(1.6rem,3.35cqw,3rem)/1 var(--mono);letter-spacing:-.035em}
+@media(max-width:980px){
+  body{width:94%}
+  h2{font-size:.875rem}
+  .track{--step:2.5%}
+}
+@media(max-width:700px){
+  main{flex-direction:column;justify-content:center;gap:8cqw}
+  .dial,.pace{width:85%}
+  strong{font-size:21cqw}
+  figcaption{font-size:4cqw}
+  .now{display:none}
+  h1{font-size:5vw}
+  button{padding:8px 10px;font-size:.875rem}
+}
+

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="The xQc vibe coding clock. Follow the target from 87% to zero in five and a half hours.">
+  <title>Swarm Clock</title>
+  <link rel="icon" href="bolt.svg">
+  <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="clock.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="bolt.svg" alt="">SWARM<span>CLOCK</span></h1>
+    <div class="settings">
+      <div class="now">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.8V12l3.7 2.3"/></svg>
+        <time id="now">--:--:--</time>
+      </div>
+      <div class="zones" role="group" aria-label="Display time zone">
+        <button type="button" aria-pressed="true" data-zone="MSK" title="Moscow, UTC+3">MSK</button>
+        <button type="button" aria-pressed="false" data-zone="TVD" title="Tavda, UTC+5">TVD +2</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <svg class="dial" viewBox="-260 -260 520 520" role="img" aria-label="Current time. The lime arc shows the time left until the deadline.">
+      <title>Current time and remaining session</title>
+      <circle r="246" fill="#161616" stroke="#323232" stroke-width="7"/>
+      <path id="arc" fill="none" stroke="var(--lime)" stroke-width="7" stroke-linecap="round"/>
+      <circle id="cursor" r="8.5" fill="var(--lime)" stroke="#101010" stroke-width="3"/>
+      <g id="ticks"></g>
+      <g id="numbers" text-anchor="middle"></g>
+      <g stroke-linecap="round" class="hands">
+        <path id="hour" d="M0 0V-105" stroke="#fafaf7" stroke-width="15"/>
+        <path id="minute" d="M0 0V-157" stroke="#fafaf7" stroke-width="9"/>
+        <path id="second" d="M0 40V-211" stroke="var(--lime)" stroke-width="3"/>
+        <circle r="12" fill="var(--lime)"/>
+        <circle r="5" fill="#141414"/>
+      </g>
+    </svg>
+    <section class="pace" aria-labelledby="target-label">
+      <div class="stage">
+        <div class="target">
+          <h2 id="target-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+            Token target
+          </h2>
+          <strong><span id="percent">87.0</span><span>%</span></strong>
+        </div>
+      <figure>
+        <svg class="crown" viewBox="0 0 117 66" aria-hidden="true">
+          <path d="M13 59 4 13l32 20L52 3l13 32L109 9 93 55M16 61q38-9 78-4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/>
+        </svg>
+        <img src="xqc.webp" alt="xQc screaming at the clock">
+        <svg class="shout" viewBox="0 0 66 83" aria-hidden="true"><path fill="currentColor" d="M65 28 24 0l-6 12zm-7 11L2 35l1 15zm3 11L11 70l8 11z"/></svg>
+        <figcaption><span id="meme">LET HIM COOK!</span>
+          <svg viewBox="0 0 320 22" aria-hidden="true"><path fill="currentColor" d="M1 14Q91 -2 240 2l79 6Q176 5 81 14 162 9 200 13L63 21l1-6L4 20Z"/></svg>
+        </figcaption>
+      </figure>
+      </div>
+      <div class="track" role="meter" aria-labelledby="target-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87"><div id="fill"></div></div>
+      <div class="ends">
+        <span><time id="start">21:30</time> <em>87%</em></span>
+        <span><time id="end">03:00</time> <em>0%</em></span>
+      </div>
+      <div class="remaining">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8.4"/><path d="M9.5 1.5h5M12 1.5v4M18 8l2.5-2.5M12 14l3-3.6"/></svg>
+          <span id="timer-label">Time left</span>
+        </h2>
+        <time id="left" role="timer" aria-labelledby="timer-label">05:30:00</time>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
