@@ -1,6 +1,7 @@
+const start = Date.parse("2026-12-27T16:18:00+03:00");
 const end = Date.parse("2026-12-27T16:00:00-08:00");
-const start = end - 330 * 60000;
-const initial = 87;
+const initial = 82;
+const secondsPerPoint = Math.round((end - start) / 1000 / initial);
 const pad = value => String(value).padStart(2, "0");
 const localDate = (ms, zone) => new Date(ms + (zone === "TVD" ? 5 : 3) * 3600000);
 const local = (ms, zone) => localDate(ms, zone).toISOString().slice(11, 19);
@@ -19,7 +20,7 @@ const sweep = (end - start) / 120000;
 const finishAngle = zone => zone === "TVD" ? 150 : 90;
 const angleFor = (zone, target) => finishAngle(zone) - sweep * target / initial;
 
-const codeTokens = 6409;
+const codeTokens = 6473;
 const fmt = value => value.toLocaleString("en-US");
 function facts(ms) {
   const seconds = Math.max(0, Math.floor((end - Math.max(ms, start)) / 1000));
@@ -32,7 +33,7 @@ function facts(ms) {
     "At 10 minutes per build, you’ve got *" + builds + (builds === 1 ? " build" : " builds") + " left*. Surely the next one works.",
     "Run 8 agents for 5 hours and get *40 agent-hours*. All eight changed the same button.",
     "At 50 tokens/s, chat could still type *" + fmt(Math.floor(tokens / 4)) + "* lines of “xqcL” before time’s up.",
-    "At this pace, the target drops *1 percentage point* every *3 min 48 sec*. No pressure, chat.",
+    "At this pace, the target drops *1 percentage point* about every *" + Math.floor(secondsPerPoint / 60) + " min " + secondsPerPoint % 60 + " sec*. No pressure, chat.",
     "Give 1,000 NPCs 1,000 tokens each. That’s *1 million tokens* and still no useful directions.",
     "At 50 tokens/s, there’s time for *" + copies + (copies === 1 ? " more copy" : " more copies") + "* of this clock. We only need one.",
     "In 5 hours you could ship *60* five-minute “quick fixes”. The last one fixes the first one.",
@@ -53,16 +54,18 @@ if (typeof document !== "undefined") {
     el.textContent = text;
     $(parent).appendChild(el);
   }
-  const arc = (from, to) => "M" + point(from, 246).join(" ") + "A246 246 0 0 1 " + point(to, 246).join(" ");
+  function arc(from, to) {
+    const largeArc = to - from > 180 ? 1 : 0;
+    return "M" + point(from, 246).join(" ") + "A246 246 0 " + largeArc + " 1 " + point(to, 246).join(" ");
+  }
   function dial(zone) {
     const a = angleFor(zone, initial);
     const b = finishAngle(zone);
-    $(".dial").setAttribute("viewBox", zone === "TVD" ? "-180 -314 490 605" : "-310 -317 620 360");
     $("#face").setAttribute("d", arc(a, b) + "L0 0Z");
     $("#rail").setAttribute("d", arc(a, b));
     for (const group of ["#ticks", "#numbers", "#scale"]) $(group).replaceChildren();
-    for (let n = 0; n <= 33; n++) {
-      const angle = a + 5 * n;
+    // Align the dial to ten-minute marks even when the session starts between ticks.
+    for (let angle = Math.ceil(a / 5) * 5; angle <= b; angle += 5) {
       const fullHour = angle % 30 === 0;
       draw("#ticks", "path", {
         d: fullHour ? "M0 -229v15" : "M0 -229v7",

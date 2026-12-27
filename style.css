@@ -105,7 +105,7 @@ figcaption svg{display:block;width:94%;margin:0 auto;stroke:none}
   height:clamp(24px,2.9cqw,40px);
   mask:repeating-linear-gradient(90deg,black 0 calc(var(--step) - 3px),transparent 0 var(--step));
 }
-#fill{height:100%;background:var(--lime);transform-origin:left;transform:scaleX(.87)}
+#fill{height:100%;background:var(--lime);transform-origin:left;transform:scaleX(.82)}
 .ends{margin-top:1.25cqw;font:700 clamp(1rem,1.65cqw,1.35rem) var(--mono)}
 .ends span{gap:.6em}
 .ends em{color:#adadad;font:400 .9em var(--mono);display:flex;align-items:center;gap:.6em}

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101010">
-  <meta name="description" content="Count down to the announced Codex reset and pace your last five and a half hours from 87% to zero.">
+  <meta name="description" content="Pace your Codex usage from 82% at 16:18 MSK to zero by the announced reset deadline at 03:00 MSK.">
   <title>Swarm Clock</title>
   <link rel="icon" href="bolt.svg">
   <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="clock.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="clock.js?v=5"></script>
 </head>
 <body>
   <header>
@@ -26,7 +26,7 @@
     </div>
   </header>
   <main>
-    <svg class="dial" viewBox="-310 -317 620 360" role="img" aria-label="Hour hand and target percentage">
+    <svg class="dial" viewBox="-314 -314 628 628" role="img" aria-label="Hour hand and target percentage">
       <title>Follow the hour hand to see the target balance</title>
       <defs>
         <radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="249">
@@ -60,7 +60,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
             <span id="target-name">Token target</span>
           </h2>
-          <strong><span id="percent">87.0</span><span>%</span></strong>
+          <strong><span id="percent">82.0</span><span>%</span></strong>
         </div>
       <figure>
         <svg class="crown" viewBox="0 0 117 66" aria-hidden="true">
@@ -73,9 +73,9 @@
         </figcaption>
       </figure>
       </div>
-      <div class="track" role="meter" aria-labelledby="target-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87"><div id="fill"></div></div>
+      <div class="track" role="meter" aria-labelledby="target-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><div id="fill"></div></div>
       <div class="ends">
-        <span><time id="start">21:30</time> <em>87%</em></span>
+        <span><time id="start">16:18</time> <em>82%</em></span>
         <span><time id="end">03:00</time> <em>0%</em></span>
       </div>
       <div class="remaining">
@@ -106,7 +106,7 @@
     <button popovertarget="details" popovertargetaction="hide" aria-label="Close">×</button>
     <h2 id="math-title">Chat math</h2>
     <p>The countdown runs to the <a href="https://x.com/thsottiaux/status/2136995950824673692" target="_blank" rel="noopener noreferrer">announced Codex reset deadline</a>. The reset may arrive earlier.</p>
-    <p><b>87% → 0%</b> is the pace we picked for 5½ hours. This clock has no access to your balance.</p>
+    <p>The target falls from <b>82% to 0%</b> over 10 hours 42 minutes. This clock has no access to your balance.</p>
     <p><a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener noreferrer">Pro 500</a> shares a weekly allowance across ChatGPT and Codex. The token count varies with the model, speed, context and tools.</p>
     <p>For fun, imagine a steady <b>50 text tokens/s</b> with no pauses. Five hours would give you 900,000 tokens. Actual speeds vary.</p>
     <p>We counted <b id="code-count"></b> tokens in this site's HTML, CSS, JavaScript and SVG files using <code>o200k_base</code>. Each chat line includes a newline.</p>
