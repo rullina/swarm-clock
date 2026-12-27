@@ -112,6 +112,12 @@ figcaption svg{display:block;width:94%;margin:0 auto;stroke:none}
 .ends em::before{content:"";width:4px;height:4px;background:#777;border-radius:50%}
 .remaining{border-top:1px solid #ffffff26;margin-top:3cqw;padding-top:2.4cqw}
 #left{font:700 clamp(1.6rem,3.35cqw,3rem)/1 var(--mono);letter-spacing:-.035em}
+.deadline{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4em;
+  margin-top:1em;color:#ccc;font:700 clamp(.8rem,1.4cqw,1.1rem) var(--mono);
+}
+.deadline a{color:var(--lime);text-decoration:none;text-transform:uppercase;letter-spacing:.06em}
+.deadline a:hover,.deadline a:focus-visible{text-decoration:underline}
 footer{
   display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);
   border-top:1px solid #ffffff22;padding:clamp(16px,3.2vh,40px) 0;

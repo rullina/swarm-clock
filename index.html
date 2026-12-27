@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101010">
-  <meta name="description" content="The xQc vibe coding clock. Follow the target from 87% to zero in five and a half hours.">
+  <meta name="description" content="Count down to the announced Codex reset and pace your last five and a half hours from 87% to zero.">
   <title>Swarm Clock</title>
   <link rel="icon" href="bolt.svg">
   <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="clock.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="clock.js?v=4"></script>
 </head>
 <body>
   <header>
@@ -58,7 +58,7 @@
         <div class="target">
           <h2 id="target-label">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-            Token target
+            <span id="target-name">Token target</span>
           </h2>
           <strong><span id="percent">87.0</span><span>%</span></strong>
         </div>
@@ -83,7 +83,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8.4"/><path d="M9.5 1.5h5M12 1.5v4M18 8l2.5-2.5M12 14l3-3.6"/></svg>
           <span id="timer-label">Time left</span>
         </h2>
-        <time id="left" role="timer" aria-labelledby="timer-label">05:30:00</time>
+        <time id="left" role="timer" aria-labelledby="timer-label">--:--:--</time>
+      </div>
+      <div class="deadline">
+        <a href="https://codex-reset.com/" target="_blank" rel="noopener noreferrer">Reset by ↗</a>
+        <time id="deadline"></time>
       </div>
     </section>
   </main>
@@ -101,6 +105,7 @@
   <aside id="details" popover aria-labelledby="math-title">
     <button popovertarget="details" popovertargetaction="hide" aria-label="Close">×</button>
     <h2 id="math-title">Chat math</h2>
+    <p>The countdown runs to the <a href="https://x.com/thsottiaux/status/2136995950824673692" target="_blank" rel="noopener noreferrer">announced Codex reset deadline</a>. The reset may arrive earlier.</p>
     <p><b>87% → 0%</b> is the pace we picked for 5½ hours. This clock has no access to your balance.</p>
     <p><a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener noreferrer">Pro 500</a> shares a weekly allowance across ChatGPT and Codex. The token count varies with the model, speed, context and tools.</p>
     <p>For fun, imagine a steady <b>50 text tokens/s</b> with no pauses. Five hours would give you 900,000 tokens. Actual speeds vary.</p>

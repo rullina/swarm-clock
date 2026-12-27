@@ -1,14 +1,15 @@
-const start = Date.parse("2026-12-26T21:30:00+03:00");
-const end = Date.parse("2026-12-27T03:00:00+03:00");
+const end = Date.parse("2026-12-27T16:00:00-08:00");
+const start = end - 330 * 60000;
 const initial = 87;
 const pad = value => String(value).padStart(2, "0");
-const local = (ms, zone) => new Date(ms + (zone === "TVD" ? 5 : 3) * 3600000).toISOString().slice(11, 19);
+const localDate = (ms, zone) => new Date(ms + (zone === "TVD" ? 5 : 3) * 3600000);
+const local = (ms, zone) => localDate(ms, zone).toISOString().slice(11, 19);
 
 function state(ms) {
-  const left = Math.max(0, Math.min(end - ms, end - start));
+  const left = Math.max(0, end - ms);
   const sec = Math.ceil(left / 1000);
   const clock = [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map(pad).join(":");
-  const fraction = left / (end - start);
+  const fraction = Math.min(1, left / (end - start));
   const target = initial * fraction;
   const percent = left === 0 ? "0" : target < 0.05 ? "<0.1" : target.toFixed(1);
   return {clock, fraction, target, percent};
@@ -18,7 +19,7 @@ const sweep = (end - start) / 120000;
 const finishAngle = zone => zone === "TVD" ? 150 : 90;
 const angleFor = (zone, target) => finishAngle(zone) - sweep * target / initial;
 
-const codeTokens = 6104;
+const codeTokens = 6409;
 const fmt = value => value.toLocaleString("en-US");
 function facts(ms) {
   const seconds = Math.max(0, Math.floor((end - Math.max(ms, start)) / 1000));
@@ -126,7 +127,8 @@ if (typeof document !== "undefined") {
     $("#fill").style.transform = "scaleX(" + target / 100 + ")";
     $(".track").setAttribute("aria-valuenow", target.toFixed(4));
     $(".track").setAttribute("aria-valuetext", percent + "% remaining");
-    $("#timer-label").textContent = ms < start ? "Waiting to start" : fraction ? "Time left" : "Time's up";
+    $("#target-name").textContent = ms < start ? "Start target" : "Token target";
+    $("#timer-label").textContent = fraction ? "Time left" : "Time's up";
     $("#meme").textContent = fraction ? "LET HIM COOK!" : "WE COOKED!";
     clearTimeout(timeout);
     timeout = setTimeout(tick, 1010 - Date.now() % 1000);
@@ -137,6 +139,11 @@ if (typeof document !== "undefined") {
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.zone === zone)));
     $("#start").textContent = local(start, zone).slice(0, 5);
     $("#end").textContent = local(end, zone).slice(0, 5);
+    const date = localDate(end, zone).toLocaleDateString("en-GB", {
+      day: "numeric", month: "short", timeZone: "UTC"
+    });
+    $("#deadline").dateTime = new Date(end).toISOString();
+    $("#deadline").textContent = date + " · " + $("#end").textContent + " " + zone;
     tick();
   }
   buttons.forEach(button => button.addEventListener("click", () => {
