@@ -1,0 +1,20 @@
+name: On-demand code navigation smoke test
+on:
+  push:
+    branches: ["checks/lazy-nav-a071631b"]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify cold installation, reuse and source checks
+        run: |
+          python3 --version
+          node --version
+          python3 -u .agents/smoke.py
+          test -z "$(git status --porcelain)"
